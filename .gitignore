@@ -1,0 +1,33 @@
+# Global gitignore for the entire project
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Upload directories
+uploads/
+uploads_data/
+
+# Docker volumes
+docker-volumes/
+
+# Temporary files
+tmp/
+temp/

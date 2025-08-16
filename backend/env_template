@@ -1,0 +1,22 @@
+# Database Configuration
+DATABASE_URL=sqlite:///./ai_challenge.db
+
+# AI API Keys
+OPENAI_API_KEY=your_openai_api_key_here
+GOOGLE_API_KEY=your_google_api_key_here
+ANTHROPIC_API_KEY=your_anthropic_api_key_here
+
+# Server Settings
+HOST=0.0.0.0
+PORT=8000
+DEBUG=true
+
+# File Upload Settings
+MAX_FILE_SIZE=52428800  # 50MB in bytes
+UPLOAD_DIRECTORY=uploads
+
+# AI Model Settings
+DEFAULT_AI_PROVIDER=gemini
+
+# Competition Settings
+MAX_SUBMISSIONS_PER_QUERY=100 

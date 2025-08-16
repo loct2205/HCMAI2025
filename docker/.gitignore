@@ -1,0 +1,24 @@
+# Docker specific files
+*.env
+.env
+.env.local
+.env.production
+
+# Docker volumes
+volumes/
+data/
+
+# Docker logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

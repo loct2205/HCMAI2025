@@ -1,0 +1,127 @@
+-    Thí sinh dự thi phát triển giải pháp Trợ lý ảo thông minh hỗ trợ phân tích và truy xuất thông tin chuyên sâu trong dữ liệu lớn multimedia (hình ảnh, âm thanh, văn bản).
+
+-    Cuộc thi được tổ chức theo hình thức cuộc thi khoa học, tương tự các cuộc thi (challenge) thường được tổ chức trên thế giới nhằm tìm kiếm các giải pháp hiệu quả cho các vấn đề mới đang được quan tâm nhằm phục vụ cuộc sống.
+
+-    Bài toán trong Hội thi năm 2025 là Trợ lý ảo hỗ trợ truy vấn thông tin từ kho dữ liệu multimedia lớn với thể thức dựa trên cuộc thi quốc tế Lifelog Search Challenge (LSC) và Video Browser Showdown (VBS).
+
+-    Theo xu hướng của cộng đồng nghiên cứu trên thế giới, Hội thi AI Challenge 2025 sẽ hướng đến 02 hình thức thi:
+
+Hình thức truyền thống: người dùng sẽ sử dụng công cụ Trợ lý ảo thông minh của nhóm mình để xử lý truy vấn thông tin từ kho dữ liệu multimedia;
+Hình thức tự động: Hội thi sẽ thử nghiệm đưa thêm hình thức thi tự động giữa các Trợ lý ảo thông minh của các nhóm.
+Các loại yêu cầu truy vấn:
+Yêu cầu truy vấn dạng văn bản (Textual KIS): Ban giám khảo cung cấp mô tả bằng ngôn ngữ tự nhiên của một sự kiện. Các đội dự thi cần tìm ra chính xác đoạn video của sự kiện này. Đoạn mô tả có thể gồm nhiều ý, nhiều câu văn.
+
+Ở vòng sơ tuyển: nội dung đoạn mô tả được cung cấp sẵn, trọn vẹn để các đội dự thi có thể tìm kiếm video theo mô tả.
+Ở vòng chung kết: nội dung đoạn mô tả sẽ được cung cấp lần lượt theo thời gian dành cho câu truy vấn. Nếu đội dự thi tự tin vào kết quả tìm kiếm video từ những mô tả ban đầu, đội dự thi có thể nộp kết quả sớm để có thể được điểm cao cho câu truy vấn này (nếu kết quả đúng). Tuy nhiên, đội dự thi có thể thận trọng chờ thêm các mô tả tiếp theo về sự kiện để kiểm chứng kết quả tìm được.
+Yêu cầu truy vấn dạng hình ảnh hay video (Video KIS): thay vì mô tả bằng ngôn ngữ tự nhiên, các đội dự thi sẽ xem một đoạn video ngắn (không quá 20 giây) được trích ra từ một sự kiện nào đó trong kho dữ liệu video đã cho. Các đội không được phép chụp ảnh, ghi hình đoạn video này để đưa vào công cụ của mình mà phải tìm cách diễn tả yêu cầu tìm kiếm, ví dụ như mô tả bằng ngôn ngữ tự nhiên nội dung video hay vẽ lại bối cảnh mình nhìn thấy… Dạng truy vấn này chỉ được áp dụng ở vòng chung kết của cuộc thi.
+
+Yêu cầu truy vấn dạng Q&A: Ban giám khảo cung cấp mô tả bằng ngôn ngữ tự nhiên của một sự kiện và câu hỏi về thông tin trong sự kiện này. Các đội dự thi cần tìm ra chính xác đoạn video của sự kiện này. Đoạn mô tả có thể gồm nhiều ý, nhiều câu văn. Câu trả lời là một chuỗi gồm các ký tự từ “0” đến “9”.
+
+Ở vòng sơ tuyển: Nội dung đoạn mô tả được cung cấp sẵn, trọn vẹn để các đội dự thi có thể tìm kiếm video theo mô tả
+Ở vòng chung kết: Câu hỏi sẽ được cung cấp ngay từ đầu. Nội dung đoạn mô tả sẽ được cung cấp lần lượt theo thời gian dành cho câu truy vấn. Nếu đội dự thi tự tin vào kết quả tìm kiếm video từ những mô tả ban đầu, đội dự thi có thể nộp kết quả sớm để có thể được điểm cao cho câu truy vấn này (nếu kết quả đúng). Tuy nhiên, đội dự thi có thể thận trọng chờ thêm các mô tả tiếp theo về sự kiện để kiểm chứng kết quả tìm được.
+
+Cách thức nộp bài:
+Các đội có thể nộp tối đa 100 bộ câu trả lời cho mỗi truy vấn. Mỗi bộ câu trả lời bao gồm thông tin về Tên file video, Vị trí frame (Frame Idx), và Kết quả trả lời (Answer) (đối với Q&A).
+
+Xác định câu trả lời đúng:
+Một câu trả lời (r) được coi là đúng nếu thỏa mãn các điều kiện sau:
+
+Tên file video (v) khớp với tên file video đáp án GTv.
+
+Vị trí frame (id) nằm trong đoạn [u,v] của video đáp án.
+
+Kết quả trả lời (a) khớp với kết quả đáp án (đối với Q&A) GTa.
+
+
+Điểm theo thứ hạng (top k):
+
+Điểm sẽ được tính nếu có câu trả lời đúng nằm trong top k câu trả lời đầu tiên, với k lần lượt là 1, 5, 20, 50, hoặc 100.
+
+
+
+Tính điểm tổng:
+
+Điểm cuối cùng của mỗi truy vấn được tính bằng cách cộng điểm từ các mốc top k (1, 5, 20, 50, 100) rồi chia cho 5.
+
+
+
+Ví dụ: Với một truy vấn, đội nộp 100 bộ câu trả lời, câu trả lời đầu tiên đúng nằm ở vị trí thứ 24, điểm mà đội nhận được cho câu truy vấn đó sẽ là 
+
+
+
+Nếu đội nộp ít hơn 100 bộ câu trả lời, điểm của đội vẫn được tính dựa theo câu trả lời đúng đầu tiên theo công thức trên. Ví dụ đội chỉ nộp 75 bộ câu trả lời mà đáp án chính xác ở vị trí đầu tiên, đội vẫn được 5/5 theo công thức trên.
+
+ 
+Cách tính điểm cho mỗi gói truy vấn:
+Ở vòng sơ tuyển, Ban tổ chức có 03 gói truy vấn.
+
+Mỗi gói truy vấn gồm nhiều câu truy vấn.Kết quả của mỗi gói truy vấn là tổng điểm của từng truy vấn trong gói đó.
+
+Cách tính điểm cho vòng sơ tuyển:
+BTC sẽ dựa trên kết quả tổng hợp từ 03 gói truy vấn để chọn các đội vào vòng chung kết.
+
+Các đội thi sẽ được xếp hạng dựa trên tổng điểm cho tất cả các câu truy vấn. Các đội có cùng số điểm sẽ cùng thứ hạng.
+
+Hướng dẫn nộp bài sơ tuyển
+Các gói truy vấn:
+Trong vòng sơ tuyển BTC sẽ cung cấp lần lượt các gói câu truy vấn dạng TextualKIS và Q&A theo 3 đợt. Với mỗi gói câu truy vấn, đội thi cần trả về kết quả tương ứng cho BTC và nộp trên hệ thống CodaLab.
+
+Với mỗi gói câu truy vấn, BTC sẽ cung cấp một danh sách các câu truy vấn trong từng file text. Ví dụ trong đợt 1, BTC cung cấp gói gồm 3 câu truy vấn query-1-kis, query-2-kis, query-3-qa tương ứng với nội dung trong 3 file query-1-kis.txt, query-2-kis.txt, query-3-qa.txt. Trong tên file truy vấn có chứa hậu tố “kis” tương ứng với đó là câu truy vấn dạng TextualKIS, nếu tên file chứa “qa” tương ứng với câu truy vấn dạng Q&A.
+
+ 
+
+Yêu cầu kết quả:
+Đối với mỗi câu truy vấn, đội thi cần nộp tương ứng một file csv (comma-separated values file) với mỗi dòng tương ứng với một lần đội dự đoán kết quả. Đội thi có thể nộp file tối đa 100 dòng. Kết quả trên mỗi dòng của đội có format sau:
+
+<Tên file video>, <Frame Idx>, <Answer> (đối với truy vấn Q&A)
+
+Lưu ý: 
+
+Đội thi có thể xem cách giá tại tab Evaluation để biết thêm thông tin về cách tính điểm.
+
+Tên file video không có phần đuôi (.mp4)
+
+Frame IDx sẽ được so sánh dưới dạng số nguyên, Answer sẽ được so sánh dưới dạng chuỗi.
+
+ 
+
+Ví dụ: Ứng với query-1-kis, đội thi có thể nộp kết quả trong file query-1-kis.csv như sau:
+
+L00_V000, 1234
+
+L00_V055, 5555
+
+ 
+
+Nộp kết quả cho gói truy vấn:
+Mỗi đội thi cần đăng ký một tài khoản trên CodaLab và đăng ký tham gia vào cuộc thi. BTC sẽ duyệt cho đội tham gia vào cuộc thi nếu tên hoặc thông tin tài khoản CodaLab trùng với thông tin đội thi đã đăng ký trước đó với BTC. 
+
+Với mỗi gói câu truy vấn, đội thi có thể nộp kết quả trên CodaLab ứng với gói câu truy vấn đó bằng một file zip chứa tất cả câu trả lời cho các câu truy vấn.
+
+Ví dụ: Đội thi có thể nộp file submission.zip với cấu trúc file bên trong như sau:
+
+submission
+
+|---- query-1-kis.csv
+
+|---- query-2-kis.csv
+
+|---- query-3-qa.csv
+
+Lưu ý: Chỉ chấp nhận file nén định dạng zip.
+
+Khuyến cáo: Tên file zip chỉ nên bao gồm các ký tự chữ hoặc số.
+
+Kết quả đánh giá trên Public Leaderboard chỉ tính dựa trên 50% đáp án của BTC. Kết quả cuối cùng của đội nộp sẽ được tính trên 100% đáp án và dùng để xếp hạng vòng sơ tuyển tại Private Leaderboard.
+
+ 
+
+Mỗi gói truy vấn, các đội được phép nộp kết quả tối đa 3 lần. Kết quả được dùng để xếp hạng là kết quả đội nộp lần cuối cùng.
+
+Lưu ý:
+
+Mỗi đội chỉ được dùng duy nhất một tài khoản để nộp bài
+
+Khi nộp sai định dạng vẫn tính là 01 lần nộp
+
+Đội cần lưu ý chọn lựa kết quả nào để nộp lần cuối cùng
